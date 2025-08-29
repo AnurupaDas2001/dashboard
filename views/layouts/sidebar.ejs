@@ -1,0 +1,19 @@
+<div class=" sidebar bg-dark p-3" style="color: white;">
+  <h4 class="mb-4">Product Filter</h4>
+
+    <div class="mb-3">
+      <div class="dropdown">
+        <button class="btn btn-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          Category
+        </button>
+        <ul class="dropdown-menu">
+          <%if(categories && categories.length>0){%>
+            <%for(category of categories){%>
+              <li><a class="dropdown-item" href="/product/category/<%=category._id%>"><%=category.categoryName%></a></li>
+          <%}}%>
+        </ul>
+      </div>
+      <button type="button" class="btn btn-outline-light mt-5">Apply Filter</button>
+    </div>
+
+</div>

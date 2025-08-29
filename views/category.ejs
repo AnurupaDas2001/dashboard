@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<%-include('./layouts/header')%>
+
+    <body>
+
+        <div class="container-fluid p-0">
+            <%-include('./layouts/navbar')%>
+                <div class="container">
+                    <h2 class="my-2">Category Table</h2>
+
+                    <%if(message && message.length>0){%>
+                        <div class="alert alert-success">
+                            <%=message%>
+                        </div>
+                        <%}%>
+                            <table class="table table-striped-columns shadow text-center" >
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="table">
+                                    <%for(category of categories){%>
+                                        <tr>
+                                            <td>
+                                                <p><b><%= category.categoryName %></b></p>
+                                            </td>
+                                            <td>
+                                                <a href="/category/editpage/<%= category._id %>"><button type="button"
+                                                        class="btn btn-success">Update</button></a>
+
+                                                <a href="/category/delete/<%= category._id %>"><button type="button"
+                                                        class="btn btn-danger">Delete</button></a>
+
+                                            </td>
+                                        </tr>
+                                        <%}%>
+                                </tbody>
+                            </table>
+                </div>
+
+        </div>
+
+
+
+
+    </body>
+
+</html>
